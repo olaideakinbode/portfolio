@@ -1,5 +1,7 @@
 import './Portfolio.css';
-import project1Img from './imgs/project-1.png'
+import project0Img from './imgs/project-0.png'
+import project1Img from './imgs/project-1.jpeg'
+import project1aImg from './imgs/project-1.png'
 import project2Img from './imgs/project-2.png'
 import project3Img from './imgs/project-3.png'
 import Divider from './Divider';
@@ -13,20 +15,20 @@ export default function Projects() {
                   <section className="projects-section" id="projects">
                     <span className="section-label">PORTFOLIO</span>
                     <h2 className="section-title">Projects I've Built</h2>
-                    <p className="section-subtitle">A selection of recent work showcasing UI design, code quality, and front-end performance.</p>
+                    <p className="section-subtitle">Alongside this <strong>React</strong>-built portfolio, <a href="#" style={{ color: '#80ace5', fontWeight: 600}}>explore</a> a few more applications I have built and shipped from the ground up.</p>
             
                     <div className="projects-grid">
                       {/* Project 1 */}
                       <div className="project-card">
                         <div className="project-image">
-                          <img src={project1Img} alt="VoiceOps Mockup" />
+                          <img src={project0Img} alt="VoiceOps Mockup" />
                         </div>
                         <div className="project-info">
-                          <h3>VoiceOps</h3>
-                          <p> Built an operational layer that helps teams monitor, intervene, and govern AI conversations in production.</p>
+                          <h3>Arewa1.com</h3>
+                          <p> Created a full-stack e-commerce platform built with the <strong>MERN stack</strong> (MongoDB, Express.js, React.js, Node.js). Features user/admin authentication, complete <strong>CRUD</strong> product management, and a dynamic shopping cart. </p>
                           <div className="project-actions">
                             <a href="#" className="btn-outline">Source Code</a>
-                            <a href="#" className="btn-primary-sm">Live Website →</a>
+                            <a href="#" className="btn-primary-sm">Demo →</a>
                           </div>
                         </div>
                       </div>
@@ -34,14 +36,14 @@ export default function Projects() {
                       {/* Project 2 */}
                       <div className="project-card">
                         <div className="project-image">
-                          <img src={project2Img} alt="Boundary Desktop" />
+                          <img src={project1Img} alt="Boundary Desktop" />
                         </div>
                         <div className="project-info">
-                          <h3>Matcha Haven</h3>
-                          <p>A modern e-commerce platform built for a premium tea brand, focusing on speed and intuitive layout.</p>
+                          <h3>React Task Manager</h3>
+                          <p>Created a task management application built with <strong>React</strong>, created to establish core component architecture and state management fundamentals. Features dynamic task creation, completion status toggles, and item removal.</p>
                           <div className="project-actions">
                             <a href="#" className="btn-outline">Source Code</a>
-                            <a href="#" className="btn-primary-sm">Live Website →</a>
+                            <a href="#" className="btn-primary-sm">Demo →</a>
                           </div>
                         </div>
                       </div>
@@ -76,7 +78,7 @@ export default function Projects() {
                       {/* Project 4 */}
                    <div className="project-card">
                         <div className="project-image">
-                          <img src={project1Img} alt="VoiceOps Mockup" />
+                          <img src={project1aImg} alt="VoiceOps Mockup" />
                         </div>
                         <div className="project-info">
                           <h3>VoiceOps</h3>

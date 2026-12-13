@@ -1,15 +1,22 @@
-/* Reset & Global Styles */
-* {
+/* ==========================================================================
+   Reset & Global Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+html,
 body {
   background-color: #0d0d0d;
   color: #e5e5e5;
   line-height: 1.6;
+  overflow-x: hidden;
+  max-width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .portfolio-container {
@@ -19,12 +26,16 @@ body {
 }
 
 /* Typography & General Classes */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
 .section-label {
   display: block;
   text-align: center;
   font-size: 0.75rem;
   letter-spacing: 2px;
-  color: #888;
+  color: #888888;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
@@ -40,12 +51,14 @@ body {
 .section-subtitle {
   text-align: center;
   font-size: 0.95rem;
-  color: #888;
+  color: #888888;
   max-width: 500px;
   margin: 0 auto 48px auto;
 }
 
-/* Buttons */
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 .btn-primary {
   display: inline-block;
   background-color: #ffffff;
@@ -68,7 +81,7 @@ body {
   color: #ffffff;
   padding: 10px 20px;
   border-radius: 20px;
-  border: 1px solid #333;
+  border: 1px solid #333333;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.9rem;
@@ -81,17 +94,17 @@ body {
 
 .btn-outline {
   display: inline-block;
-  border: 1px solid #333;
+  border: 1px solid #333333;
   color: #cccccc;
   padding: 8px 16px;
   border-radius: 16px;
   text-decoration: none;
   font-size: 0.85rem;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-outline:hover {
-  background: #1a1a1a;
+  background-color: #1a1a1a;
   color: #ffffff;
 }
 
@@ -106,7 +119,50 @@ body {
   font-size: 0.85rem;
 }
 
-/* Navbar Base Container */
+.btn-primary-white {
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary-white:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-outline-pill {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-outline-pill:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   Navbar & Mobile Menu
+   ========================================================================== */
+.navbar-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #0d0d0d;
+  z-index: 50;
+}
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -114,10 +170,10 @@ body {
   padding: 24px 0;
   border-bottom: 1px solid #1a1a1a;
   max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
 }
 
-/* Brand Section with Round Avatar */
 .nav-brand {
   display: flex;
   align-items: center;
@@ -135,7 +191,6 @@ body {
   object-fit: cover;
 }
 
-/* Nav Links Styling */
 .nav-links {
   display: flex;
   align-items: center;
@@ -143,7 +198,7 @@ body {
 }
 
 .nav-links a {
-  color: #9a9a9e; /* Muted gray links */
+  color: #9a9a9e;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 400;
@@ -154,7 +209,6 @@ body {
   color: #ffffff;
 }
 
-/* Solid White Contact Button in Nav */
 .btn-nav-contact {
   background-color: #ffffff !important;
   color: #000000 !important;
@@ -171,12 +225,91 @@ body {
   transform: translateY(-1px);
 }
 
-/* Hero Section */
+/* Mobile Menu Button (hidden on desktop) */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  background-color: #141414;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  width: 18px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.hamburger-line.open:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-line.open:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Drawer Menu */
+.mobile-drawer {
+  display: none;
+  background-color: #111111;
+  border-bottom: 1px solid #222222;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 22px 20px;
+  gap: 6px;
+}
+
+.mobile-drawer-links a {
+  color: #e5e5e5;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 12px 14px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-drawer-links a:hover {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.mobile-drawer-links a.mobile-drawer-cta {
+  margin-top: 8px;
+  background-color: #ffffff;
+  color: #0d0d0d;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Hero Section & Marquee
+   ========================================================================== */
 .hero-section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 80px 0;
+  padding: 120px 0;
   gap: 40px;
 }
 
@@ -187,7 +320,7 @@ body {
 .badge {
   display: inline-block;
   font-size: 0.75rem;
-  color: #888;
+  color: #888888;
   letter-spacing: 1px;
   margin-bottom: 16px;
 }
@@ -201,7 +334,7 @@ body {
 }
 
 .hero-description {
-  color: #999;
+  color: #999999;
   font-size: 1rem;
   line-height: 1.6;
   margin-bottom: 32px;
@@ -240,14 +373,12 @@ body {
   object-fit: cover;
 }
 
-
-  
-  /* Pulsating "Available for Work" Badge */
+/* Pulsating "Available for Work" Badge */
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color:rgb(20, 18, 23);
+  background-color: rgb(20, 18, 23);
   padding: 6px 14px;
   border-radius: 9999px;
   font-size: 0.85rem;
@@ -294,75 +425,20 @@ body {
   }
 }
 
-/* Button Pill Variations */
-.btn-primary-white {
-  background-color: #ffffff;
-  color: #000000;
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 12px 24px;
-  border-radius: 9999px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.btn-primary-white:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-.btn-outline-pill {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 0.9rem;
-  padding: 12px 24px;
-  border-radius: 9999px;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
-}
-
-.btn-outline-pill:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Infinite Moving Train Marquee 
-.logo-marquee-container {
-  margin-top: 36px;
-  width: 100%;
-  max-width: 480px;
-  overflow: hidden;
-  position: relative;
-  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-} */
-
-
-/* Constrain the marquee container width to match the hero content */
+/* Infinite Moving Train Marquee */
 .logo-marquee-container {
   margin-top: 32px;
   width: 100%;
-  max-width: 600px; /* Adjust this to match your text block width */
+  max-width: 600px;
   overflow: hidden;
   position: relative;
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/*
 .logo-marquee-track {
   display: flex;
   gap: 16px;
-  width: max-content;
-  animation: train-translate 18s linear infinite;
-} */
-
-.logo-marquee-track {
-  display: flex;
-  gap: 16px; /* Exact gap between cards */
   width: max-content;
   animation: train-translate 18s linear infinite;
 }
@@ -371,25 +447,11 @@ body {
   animation-play-state: paused;
 }
 
-/*
 .logo-card {
-  width: 64px;
-  height: 64px;
-  background-color: #171717;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-} */
-
-/* Exact card dimensions for a clean square look */
-.logo-card {
-  width: 80px;  /* Equal width and height */
-  height: 80px; 
-  background-color: rgb(14, 16, 16); /* Match dark theme card background */
-  border-radius: 12px; /* Smooth rounded corners matching your screenshot */
+  width: 80px;
+  height: 80px;
+  background-color: rgb(14, 16, 16);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,14 +474,14 @@ body {
   }
 }
 
-/* Tools Section */
+/* ==========================================================================
+   Tools Section
+   ========================================================================== */
 .tools-section {
   padding: 80px 0;
 }
 
 .tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1rem));
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -430,17 +492,19 @@ body {
 
 .tool-card {
   background: #141414;
-  border: 1px solid #222;
+  border: 1px solid #222222;
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 0.85rem;
-  color: #ccc;
+  color: #cccccc;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-/* Projects Section */
+/* ==========================================================================
+   Projects Section
+   ========================================================================== */
 .projects-section {
   padding: 80px 0;
 }
@@ -482,11 +546,11 @@ body {
 .project-info h3 {
   font-size: 1.25rem;
   margin-bottom: 8px;
-  color: #fff;
+  color: #ffffff;
 }
 
 .project-info p {
-  color: #888;
+  color: #888888;
   font-size: 0.88rem;
   margin-bottom: 20px;
 }
@@ -496,8 +560,9 @@ body {
   gap: 12px;
 }
 
-/* Experience Section */
-/* Section wrapper */
+/* ==========================================================================
+   Experience Section
+   ========================================================================== */
 .experience-section {
   max-width: 760px;
   margin: 0 auto;
@@ -505,7 +570,6 @@ body {
   text-align: center;
 }
 
-/* Badge styling */
 .experience-section .section-label-badge {
   display: inline-block;
   background-color: #171717;
@@ -519,8 +583,6 @@ body {
   text-transform: uppercase;
   margin-bottom: 16px;
 }
-
-
 
 .experience-section .section-title {
   font-size: 2.25rem;
@@ -536,7 +598,6 @@ body {
   margin-bottom: 40px;
 }
 
-/* Accordion list stack */
 .experience-accordion {
   display: flex;
   flex-direction: column;
@@ -544,18 +605,15 @@ body {
   text-align: left;
 }
 
-/* Individual Experience Card Box */
 .exp-card {
   background-color: #121212;
-  border: none; /* Removes the border completely */
+  border: none;
   border-radius: 20px;
   padding: 24px 28px;
   position: relative;
   transition: all 0.2s ease-in-out;
 }
 
-
-/* Card Header (Role on left, Year on right) */
 .exp-card-header {
   display: flex;
   justify-content: space-between;
@@ -575,72 +633,44 @@ body {
   font-weight: 400;
 }
 
-/* Expanded Bullets List */
 .exp-bullets {
   margin: 16px 0 20px 0;
   padding-left: 18px;
-  color: #9a9a9e;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #888888;
 }
 
 .exp-bullets li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-/* Bottom-left Circular Arrow Button */
 .exp-toggle-btn {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 1px solid rgb(255, 255, 255); 
-  background-color: #121212; /* Solid bright white background */
-  color: #ffffff;            /* Dark icon for high contrast */
+  border: 1px solid #ffffff;
+  background-color: #121212;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   margin-top: 14px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
-.exp-toggle-btn:hover {
-  background-color: #121212;
-  border-color: 1px solid rgb(255, 255, 255);
-}
-
-/* Bolder arrow lines matching target weight */
-.exp-toggle-btn svg {
-  stroke-width: 3px; /* Increases thickness/boldness of the arrow */
-}
-
-
-/* Download CV Button Section 
 .exp-toggle-btn:hover {
   background-color: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.4);
-} */
-
-/* 4. Body & Bullet Text (Bigger, higher readability matching temp) */
-
-.exp-bullets {
-  margin: 16px 0 20px 0;
-  padding-left: 18px;
-  color: #9a9a9e;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-weight: 400; 
-  font-size: 0.98rem; 
-  line-height: 1.65; 
-  color: #888888;  
-} 
-
-.exp-bullets li {
-  margin-bottom: 8px;
 }
-  
 
+.exp-toggle-btn svg {
+  stroke-width: 3px;
+}
 
-/* Download CV Button Section */
 .experience-footer-action {
   margin-top: 40px;
   display: flex;
@@ -666,7 +696,9 @@ body {
   transform: translateY(-2px);
 }
 
-/* Testimonials Section */
+/* ==========================================================================
+   Testimonials Section
+   ========================================================================== */
 .testimonials-section {
   padding: 80px 0;
 }
@@ -700,54 +732,31 @@ body {
 
 .author-info h4 {
   font-size: 0.95rem;
-  color: #fff;
+  color: #ffffff;
 }
 
 .author-info p {
   font-size: 0.8rem;
-  color: #666;
+  color: #666666;
 }
 
 .testimonial-text {
   font-size: 0.88rem;
-  color: #888;
+  color: #888888;
   line-height: 1.5;
 }
 
-/* CTA Banner */
+/* ==========================================================================
+   CTA Banner
+   ========================================================================== */
 .cta-section {
   padding: 60px 0;
 }
 
-/*
 .cta-banner {
   position: relative;
-  background-image: url('./imgs/cta.jpg');
-  background: linear-gradient(135deg, #1c1c1c 0%, #0d0d0d 100%);
-  border: 1px solid #262626;
-  border-radius: 20px;
-  padding: 60px;
-  text-align: center;
   overflow: hidden;
-}
-  */
-
-.cta-content h2 {
-  font-size: 2.25rem;
-  color: #fff;
-  margin-bottom: 12px;
-}
-
-.cta-content p {
-  color: #888;
-  margin-bottom: 24px;
-}
-
-
-.cta-banner {
-  position: relative;
-  overflow: hidden; 
-  border-radius: 20px; 
+  border-radius: 20px;
   background-image: url('./imgs/cta.jpg');
   background-size: cover;
   background-position: bottom;
@@ -763,18 +772,29 @@ body {
 .cta-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.72); /* adjust darkness so white text stays readable */
+  background: rgba(10, 10, 10, 0.72);
   z-index: 1;
 }
 
 .cta-content {
   position: relative;
-  z-index: 2; /* keeps text and button above the overlay */
+  z-index: 2;
 }
 
+.cta-content h2 {
+  font-size: 2.25rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
 
+.cta-content p {
+  color: #888888;
+  margin-bottom: 24px;
+}
 
-/* Footer Layout Base */
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 .footer {
   max-width: 1100px;
   margin: 0 auto;
@@ -791,7 +811,7 @@ body {
 }
 
 .footer-brand p {
-  color: #666;
+  color: #666666;
   font-size: 0.85rem;
   margin-top: 12px;
   max-width: 300px;
@@ -803,33 +823,22 @@ body {
 }
 
 .footer-links a {
-  color: #888;
+  color: #888888;
   text-decoration: none;
   font-size: 0.85rem;
 }
 
 .footer-links a:hover {
-  color: #fff;
+  color: #ffffff;
 }
-
-/*.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 24px;
-  border-top: 1px solid #141414;
-  color: #555;
-  font-size: 0.8rem;
-}*/
 
 .footer-links-vertical {
   display: flex;
-  flex-direction: column; /* Forces them to stack vertically */
-  align-items: flex-end;   /* Aligns them to the right */
-  gap: 12px;               /* Adds clean spacing between each link */
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
 }
 
-/* Style individual footer links so they look clean and white */
 .footer-links-vertical a {
   color: #ffffff;
   text-decoration: none;
@@ -842,8 +851,6 @@ body {
   opacity: 0.7;
 }
 
-
-/* Footer bottom copyright section */
 .footer-bottom {
   display: flex;
   justify-content: center;
@@ -855,8 +862,8 @@ body {
 
 .footer-copy {
   color: #666666;
-  font-size: 1.0rem !important;     
-  font-weight: 500; 
+  font-size: 1.0rem !important;
+  font-weight: 500;
 }
 
 .social-links {
@@ -865,14 +872,12 @@ body {
   font-size: 1.1rem;
 }
 
-/* Add spacing above social icons so they sit cleanly under the description text */
 .social-links-row {
   display: flex;
-  gap: 12px;
-  margin-top: 24px; 
+  gap: 10px;
+  margin-top: 16px;
 }
 
-/* Perfect vertical alignment for avatar and name */
 .footer-profile-brand {
   display: flex;
   align-items: center;
@@ -895,22 +900,54 @@ body {
   line-height: 1;
 }
 
-/* Fix font size, color, and spacing for description text */
 .footer-description {
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.0rem !important;     
-  font-weight: 500;           /* Normal font weight */
-  line-height: 1.5;           /* Comfortable multi-line spacing */
-  color: #9a9a9e;             /* Muted gray text color matching the target */
-  max-width: 300px;           /* Keeps the text wrapped nicely on two lines */
-  margin: 0 0 20px 0;         /* Spacing above the social icons row */
+  font-size: 1.0rem !important;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #9a9a9e;
+  max-width: 300px;
+  margin: 0 0 20px 0;
 }
 
-/* Social Icon Buttons (Solid white circular style) */
-.social-links-row {
+.footer-description-mobile {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0rem !important;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffffff !important;
+  max-width: 300px;
+  margin: 0 0 20px 0;
+}
+
+.footer-nav-column {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.scroll-top-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #141414;
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.scroll-top-btn:hover {
+  background-color: #ffffff;
+  color: #0d0d0d;
+  border-color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .social-icon-btn {
@@ -932,44 +969,10 @@ body {
   transform: translateY(-2px);
 }
 
-
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .hero-section {
-    flex-direction: column-reverse;
-    text-align: center;
-    padding: 40px 0;
-  }
-  
-  .hero-buttons {
-    justify-content: center;
-  }
-
-  .tech-icons {
-    justify-content: center;
-  }
-
-  .hero-image-wrapper {
-    width: 100%;
-    height: 300px;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .footer-top {
-    flex-direction: column;
-    gap: 24px;
-  }
-  
-
-  @keyframes framerSpringEntrance {
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes framerSpringEntrance {
   0% {
     opacity: 0;
     filter: blur(10px);
@@ -980,10 +983,6 @@ body {
     filter: blur(0px);
     transform: translateY(0);
   }
-}
-
-.hero-title {
-  animation: framerSpringEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 @keyframes framerLineEntrance {
@@ -999,16 +998,9 @@ body {
   }
 }
 
-.hero-description {
-  animation: framerLineEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  animation-delay: 0.2s; /* Matches the 0.2s delay configuration */
-  opacity: 0; /* Ensures it stays hidden until the animation begins */
-}
-
 /* ==========================================================================
    Boundary Project Case Study Page (Dark Theme Variant)
    ========================================================================== */
-
 .boundary-page {
   background-color: #000000;
   min-height: 100vh;
@@ -1020,20 +1012,20 @@ body {
 
 .boundary-content {
   width: 100%;
-  max-width: 44rem; /* ~704px centered container */
+  max-width: 44rem;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
-  padding-top: 8rem;    /* Generous top margin from Navbar */
-  padding-bottom: 6rem; /* Generous bottom margin from Footer */
+  padding-top: 8rem;
+  padding-bottom: 6rem;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .boundary-title {
-  margin-top: 4rem !important; /* Forces space above the title */
+  margin-top: 4rem !important;
   font-size: 2.5rem;
   line-height: 1.15;
   font-weight: 700;
@@ -1050,22 +1042,22 @@ body {
 
 .boundary-meta {
   display: flex;
-  flex-direction: row; /* Places Client and Year side-by-side */
+  flex-direction: row;
   align-items: center;
-  color: #a1a1aa; /* zinc-400 */
-  gap: 2.5rem;          /* Space between the Client group and Year group */
+  color: #a1a1aa;
+  gap: 2.5rem;
   margin-bottom: 2rem;
 }
 
 .boundary-meta-item {
-  display: flex;        /* Allows label and value to sit nicely together */
-  flex-direction: row;  
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 0.5rem;          /* Space between "Client" and "Kora" */
+  gap: 0.5rem;
 }
 
 .boundary-meta-label {
-  color: #71717a; /* zinc-500 */
+  color: #71717a;
 }
 
 .boundary-meta-value {
@@ -1073,10 +1065,8 @@ body {
   color: #ffffff;
 }
 
-
-
 .boundary-description {
-  color: #d4d4d8; /* zinc-300 */
+  color: #d4d4d8;
   font-size: 1.05rem;
   line-height: 1.75;
   margin-bottom: 3rem;
@@ -1105,8 +1095,8 @@ body {
   font-size: 0.8rem;
   font-weight: 500;
   color: #ffffff;
-  background-color: #18181b; /* Dark pill surface */
-  border: 1px solid #27272a;   /* Subtle border outline */
+  background-color: #18181b;
+  border: 1px solid #27272a;
   border-radius: 9999px;
   display: inline-block;
 }
@@ -1140,7 +1130,6 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Optional Image Gallery / Showcase Slots */
 .boundary-gallery {
   display: flex;
   flex-direction: column;
@@ -1161,4 +1150,206 @@ body {
   font-size: 0.875rem;
 }
 
-}   
+/* ==========================================================================
+   Responsive Adjustments (<= 768px & <= 480px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .portfolio-container {
+    padding: 0 18px;
+  }
+
+  .navbar {
+    padding: 16px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .hero-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 40px 0 56px 0;
+    gap: 28px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    animation: framerSpringEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    animation: framerLineEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .tech-icons {
+    justify-content: center;
+  }
+
+  .hero-image-wrapper {
+    width: 100%;
+    max-width: 360px;
+    height: 280px;
+    margin: 0 auto;
+  }
+
+  .logo-marquee-container {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .logo-card {
+    width: 60px;
+    height: 60px;
+    margin-top: 8px;
+    border-radius: 12px;
+  }
+
+  .logo-card img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .section-title,
+  .experience-section .section-title,
+  .cta-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .section-subtitle,
+  .experience-section .section-subtitle {
+    margin-bottom: 32px;
+    font-size: 0.9rem;
+  }
+
+  .tools-section,
+  .projects-section,
+  .experience-section,
+  .testimonials-section {
+    padding: 56px 0;
+  }
+
+  .experience-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project-image {
+    height: 200px;
+  }
+
+  .project-info {
+    padding: 18px;
+  }
+
+  .project-actions {
+    flex-wrap: wrap;
+  }
+
+  .exp-card {
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+
+  .exp-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .exp-bullets {
+    font-size: 0.9rem;
+    padding-left: 16px;
+  }
+
+  .cta-section {
+    padding: 40px 0;
+  }
+
+  .cta-banner {
+    min-height: 360px;
+    padding: 36px 20px;
+  }
+
+  .footer {
+    padding: 44px 18px 24px 18px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .footer-links-vertical,
+  .footer-nav-column {
+    align-items: flex-start;
+  }
+
+  .boundary-content {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .boundary-title {
+    margin-top: 1.5rem !important;
+    font-size: 2rem;
+  }
+
+  .boundary-meta {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .boundary-image-placeholder {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .hero-image-wrapper {
+    height: 240px;
+  }
+
+  .tool-card {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .footer-copy {
+    font-size: 0.88rem !important;
+  }
+}

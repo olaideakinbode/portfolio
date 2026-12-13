@@ -57,8 +57,8 @@ const experienceData = [
     bullets: [
       <>
       Implemented and maintained nationwide network infrastructure supporting the{' '}
-      <SiteLink href="https://cerpac.immigration.gov.ng">CERPAC</SiteLink> and{' '}
-      <SiteLink href="https://epass.immigration.gov.ng">ePASS</SiteLink> identity platforms across{' '}
+      <SiteLink style={{ color: '#80ace5', fontWeight: 600 }} href="https://cerpac.immigration.gov.ng">CERPAC</SiteLink> and{' '}
+      <SiteLink style={{ color: '#80ace5', fontWeight: 600 }} href="https://epass.immigration.gov.ng">ePASS</SiteLink> identity platforms across{' '}
       <strong style={{ color: '#ffffff', fontWeight: 600 }}>36 states</strong>, safeguarding{' '}
       <strong style={{ color: '#ffffff', fontWeight: 600 }}>150,000+ identity records</strong>.
       </>,
