@@ -15,7 +15,7 @@ export default function Projects() {
                   <section className="projects-section" id="projects">
                     <span className="section-label">PORTFOLIO</span>
                     <h2 className="section-title">Projects I've Built</h2>
-                    <p className="section-subtitle">Alongside this <strong>React</strong>-built portfolio, <a href="#" style={{ color: '#80ace5', fontWeight: 600}}>explore</a> a few more applications I have built and shipped from the ground up.</p>
+                    <p className="section-subtitle">Alongside this <strong>React</strong>-built portfolio, <a href="https://github.com/olaideakinbode" style={{ color: '#80ace5', fontWeight: 600}}>explore</a> a few more applications I have built and shipped from the ground up.</p>
             
                     <div className="projects-grid">
                       {/* Project 1 */}
