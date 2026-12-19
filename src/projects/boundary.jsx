@@ -5,7 +5,7 @@ import Footer from '../Footer';
 import './boundary.css'; 
 import './ProjectSnapshot.css';
 import BoundaryTransition from './BoundaryTransition';
-import ProjectSnapshot from './ProjectSnapshot';
+import ProjectSnapshot from './projectSnapshot';
 import boundaryPreview from '../imgs/1.png';
 import boundaryPreview2 from '../imgs/2.png';
 import boundaryPreview3 from '../imgs/3.png';

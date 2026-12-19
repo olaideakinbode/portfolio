@@ -4,7 +4,7 @@ import Navbar from '../Navbar';
 import Footer from '../Footer';
 import './boundary.css'; // Import the specific CSS for the Boundary case study
 import './ProjectSnapshot.css';
-import ProjectSnapshotVoiceops from './ProjectSnapshotVoiceops';
+import ProjectSnapshotVoiceops from './projectSnapshotVoiceops';
 import VoiceopDS from '../imgs/11.webp'
 import VoiceopConversations from '../imgs/10.webp'
 import VoiceopConversationsFeed from '../imgs/12.webp'
