@@ -2,7 +2,7 @@ import './Portfolio.css';
 import project0Img from './imgs/project-0.png'
 import project1Img from './imgs/project-1.jpeg'
 import project1aImg from './imgs/project-1.png'
-import project2Img from './imgs/project-2.png'
+import project2Img from './imgs/project-2.PNG'
 import project3Img from './imgs/project-3.png'
 import Divider from './Divider';
 
