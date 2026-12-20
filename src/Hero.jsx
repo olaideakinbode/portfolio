@@ -29,7 +29,7 @@ I'm a Frontend Developer with a background in enterprise technology and product 
 
         <div className="hero-buttons">
           <a href="#projects" className="btn-outline-pill">See my works</a>
-          <a href="#contact" className="btn-primary-white">
+          <a href="mailto:olaideakinbode@gmail.com" target="_blank" className="btn-primary-white">
             Contact Me <span>→</span>
           </a>
         </div>

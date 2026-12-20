@@ -28,7 +28,7 @@ export default function Projects() {
                           <p> Created a full-stack e-commerce platform built with the <strong>MERN stack</strong> (MongoDB, Express.js, React.js, Node.js). Features user/admin authentication, complete <strong>CRUD</strong> product management, and a dynamic shopping cart. </p>
                           <div className="project-actions">
                             <a href="#" className="btn-outline">Source Code</a>
-                            <a href="#" className="btn-primary-sm">Demo →</a>
+                            <a href="#" className="btn-primary-sm">See Live Website →</a>
                           </div>
                         </div>
                       </div>
@@ -93,7 +93,7 @@ export default function Projects() {
                            className="btn-outline"
                            >Explore Case Study</a>
                             <a 
-                            href="#" 
+                            href="https://github.com/olaideakinbode/voiceops" 
                            target="_blank"
                            rel="noopener noreferrer"
                            className="btn-primary-sm"
