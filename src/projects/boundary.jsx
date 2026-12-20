@@ -7,7 +7,7 @@ import './ProjectSnapshot.css';
 import BoundaryTransition from './BoundaryTransition';
 import ProjectSnapshot from './projectSnapshot';
 import boundaryPreview from '../imgs/1.png';
-import boundaryPreview2 from '../imgs/2.png';
+import boundaryPreview2 from '../imgs/2.PNG';
 import boundaryPreview3 from '../imgs/3.png';
 import boundaryPreview4 from '../imgs/4.webp';
 import boundaryPreview5 from '../imgs/5.png';
