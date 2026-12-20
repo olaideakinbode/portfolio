@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import favIcon from './imgs/favIcon.png';
 import './Portfolio.css';
 
 export default function Navbar() {
@@ -46,7 +45,7 @@ export default function Navbar() {
     <header className="navbar-wrapper">
       <nav className="navbar" aria-label="Main navigation">
         <Link to="/" className="nav-brand" onClick={handleCloseMenu}>
-          <img src={favIcon} alt="Olaide Akinbode" className="nav-avatar" />
+          <img src="/favicon.png" alt="Olaide Akinbode" className="nav-avatar" />
           <span>Olaide Akinbode</span>
         </Link>
 
