@@ -1,5 +1,4 @@
 import './Portfolio.css';
-import favIcon from './imgs/favIcon.png';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -16,7 +15,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <div className="footer-profile-brand">
-              <img src={favIcon} alt="Olaide Akinbode" className="footer-avatar" />
+              <img src="/favicon.png" alt="Olaide Akinbode"  className="footer-avatar" />
               <span className="footer-name">Olaide Akinbode</span>
             </div>
             <p className="footer-description">I build fast, polished, and user-friendly products that deliver real value.</p>
