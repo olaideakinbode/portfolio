@@ -28,7 +28,7 @@ export default function Projects() {
                           <p> Created a full-stack e-commerce platform built with the <strong>MERN stack</strong> (MongoDB, Express.js, React.js, Node.js). Features user/admin authentication, complete <strong>CRUD</strong> product management, and a dynamic shopping cart. </p>
                           <div className="project-actions">
                             <a href="https://github.com/olaideakinbode/arewa1.com" target="_blank" className="btn-outline">Source Code</a>
-                            <a href="#" className="btn-primary-sm">See Live Website →</a>
+                            <a href="https://arewa1-com.vercel.app/" target="_blank" className="btn-primary-sm">See Live Website →</a>
                           </div>
                         </div>
                       </div>
